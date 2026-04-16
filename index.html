@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para você ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to top, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 80px;
+  padding: 20px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#mensagem {
+  margin-top: 30px;
+  font-size: 20px;
+  display: none;
+}
+
+/* Corações caindo */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10%); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Para você ❤️</h1>
+  <p>Clique no botão...</p>
+
+  <button onclick="mostrarMensagem()">Abrir 💌</button>
+
+  <div id="mensagem">
+    <p>
+    Hoje, dia 16, é um dos dias mais especiais pra mim…<br><br>
+
+    Porque eu tenho você ❤️<br><br>
+
+    Você conseguiu deixar meus dias mais felizes  
+    e meu coração mais tranquilo…<br><br>
+
+    Com você, tudo fica mais leve, mais bonito, mais cheio de sentido.  
+    Seu sorriso é uma das coisas que mais amo ver,  
+    e sua presença faz qualquer momento se tornar especial 🥺💖<br><br>
+
+    Eu amo estar com você… de verdade.<br><br>
+
+    E quero continuar assim…  
+    crescendo juntos, vivendo coisas lindas,  
+    e quem sabe um dia… ficar juntinho pra sempre ❤️✨
+    </p>
+  </div>
+</div>
+
+<script>
+function mostrarMensagem() {
+  document.getElementById("mensagem").style.display = "block";
+}
+
+// gerar corações
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
